@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Budget.ViewModels"
+             x:Class="Budget.MainPage"
+             Title="Mon budget">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label Text="{Binding Total, StringFormat='Total : {0:0.00} €'}"
+                   FontSize="24" FontAttributes="Bold" />
+            <Entry Placeholder="Montant (€)" Keyboard="Numeric"
+                   Text="{Binding MontantTexte}" />
+            <Picker ItemsSource="{Binding Categories}"
+                    SelectedItem="{Binding Categorie}" />
+            <Entry Placeholder="Note (optionnel)" Text="{Binding Note}" />
+            <Button Text="Ajouter" Command="{Binding AjouterCommand}" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Depenses}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Supprimer" BackgroundColor="Red"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DepensesViewModel}}, Path=SupprimerCommand}"
+                                           CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Grid ColumnDefinitions="*,Auto" Padding="8">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Categorie}" FontAttributes="Bold" />
+                                <Label Text="{Binding Note}" FontSize="12" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="{Binding Montant, StringFormat='{0:0.00} €'}" />
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
+    
